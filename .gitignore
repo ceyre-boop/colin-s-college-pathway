@@ -49,3 +49,7 @@ corpus/data/
 finetune/data/
 finetune/adapters/
 eval/data/
+
+# Application factory: answers and approved essays Colin gave on the review page (PII).
+identity/factory-answers.json
+identity/essay-library.json

@@ -21,6 +21,12 @@ that's the bad number to eliminate).
 
 All data is saved in your browser's localStorage — nothing leaves your computer.
 
+## Applying at volume
+
+`bun factory/run.ts go`, then open http://localhost:4380. It reads each application in your
+Chrome, drafts the answers and the essay in your voice, and sends only what you approve on that
+page. See [factory/README.md](factory/README.md).
+
 ## How essays work (free, on your Max plan)
 
 The app deliberately has **no AI backend** — that keeps it a free static site with no API keys

@@ -4,6 +4,10 @@ Layers 1 + 2 of the automation stack: **discover** scholarships matching Colin's
 **score** them with Claude, output a ranked hit list. Layer 3 (form filling) stays with
 Claude for Chrome — see `../ScholarshipAutomation.md`. Nothing here submits anything.
 
+**Applying:** the ranked list feeds `../factory/` (2026-12-01), which prepares each application
+and sends the ones Colin approves on its review page. Run `bun factory/run.ts plan` after a scout
+run to pull new finds into its queue.
+
 ## Run
 
 ```bash

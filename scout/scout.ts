@@ -615,6 +615,10 @@ async function scoreViaInferenceCli(system: string, user: string): Promise<{ row
   const proc = Bun.spawn(["bun", tool, "--level", "fast", "--timeout", "90000", system, user], {
     stdout: "pipe",
     stderr: "pipe",
+    // The `claude` CLI lives in ~/.local/bin. The installed launchd job's PATH has gone stale
+    // more than once (every scoring batch died with `Executable not found in $PATH: "claude"`
+    // from 2026-11-19 on), so don't depend on whoever started us to have it.
+    env: { ...process.env, PATH: `${join(HOME, ".local", "bin")}:${join(HOME, ".bun", "bin")}:${process.env.PATH ?? ""}` },
   });
   const [out, err] = await Promise.all([new Response(proc.stdout).text(), new Response(proc.stderr).text()]);
   await proc.exited;
