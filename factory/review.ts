@@ -4,7 +4,8 @@
 
 import { spawn } from "child_process";
 import { join } from "path";
-import { ROOT, allJobs, counts, essayProblems, getJob, move, openItems, packetHash, remember, saveJob, shelve, type Job } from "./store";
+import { existsSync, unlinkSync, writeFileSync, mkdirSync } from "fs";
+import { AUTO, DIR, autoSend, ROOT, allJobs, counts, essayProblems, getJob, move, openItems, packetHash, remember, saveJob, shelve, type Job } from "./store";
 
 const PORT = Number(process.env.FACTORY_PORT || 4380);
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -18,6 +19,7 @@ export function state() {
   const order = (a: any, b: any) => (a.order ?? 1e9) - (b.order ?? 1e9);
   return {
     counts: counts(jobs),
+    auto: autoSend(),
     ready: jobs.filter((j) => j.state === "ready").sort(order).map(view),
     sending: jobs.filter((j) => j.state === "approved" || j.state === "submitting").map((j) => ({ slug: j.slug, name: j.name, state: j.state })),
     blocked: jobs.filter((j) => j.state === "blocked" || j.state === "unconfirmed").sort(order).map((j) => ({ slug: j.slug, name: j.name, amountText: j.amountText, deadline: j.deadline, url: j.packet?.applyUrl || j.url, blocker: j.state === "unconfirmed" ? "unconfirmed" : j.blocker || "other", reason: j.reason || "" })),
@@ -58,9 +60,15 @@ export const actions: Record<string, (b: Body) => unknown> = {
     if (open.length) return { error: `Still open: ${open.join("; ")}` };
     // His approved essays go on the shelf, so the same prompt never needs writing twice.
     for (const e of j.packet.essays) shelve(e.prompt, e.text, j.slug);
-    move(j, "approved", { approvedAt: new Date().toISOString(), approvedHash: packetHash(j.packet) });
+    move(j, "approved", { approvedAt: new Date().toISOString(), approvedBy: "colin", approvedHash: packetHash(j.packet) });
     if (!process.env.FACTORY_NO_SEND) kickSend();
     return { ok: true };
+  },
+  auto(b) {
+    mkdirSync(DIR, { recursive: true });
+    if (b.on) writeFileSync(AUTO(), `Turned on from the review page ${new Date().toISOString()}\n`);
+    else if (existsSync(AUTO())) unlinkSync(AUTO());
+    return { auto: autoSend() };
   },
   skip(b) {
     const j = getJob(String(b.slug));

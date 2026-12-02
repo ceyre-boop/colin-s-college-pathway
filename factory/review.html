@@ -55,7 +55,7 @@
 </head>
 <body>
 <header>
-  <div class="top"><b>Scholarship applications</b><span id="tally"></span></div>
+  <div class="top"><b>Scholarship applications</b><span id="tally"></span><button id="auto" type="button" style="margin-left:auto;font-size:14px;padding:5px 12px"></button></div>
   <div class="bar"><div id="bar"></div></div>
   <nav id="tabs"></nav>
 </header>
@@ -75,6 +75,11 @@ async function load(keep) {
   const c = S.counts;
   document.getElementById("tally").textContent = `${c.submitted} sent of ${GOAL} · ${c.ready} ready for you · ${c.approved + c.submitting} sending · ${c.queued + c.prepping} still being prepared · ${c.blocked + c.unconfirmed} need you`;
   document.getElementById("bar").style.width = Math.min(100, 100 * c.submitted / GOAL) + "%";
+  const auto = document.getElementById("auto");
+  auto.textContent = S.auto ? "Sending right away: ON" : "Sending right away: OFF";
+  auto.className = S.auto ? "on" : "";
+  auto.title = S.auto ? "Applications with nothing left to answer are sent as soon as they are prepared. Click to make every one wait for you." : "Every application waits for your Approve. Click to send clean ones right away.";
+  auto.onclick = async () => { await post("auto", { on: !S.auto }); load(true); };
   const tabs = document.getElementById("tabs");
   tabs.replaceChildren(...[["review", `Review (${S.ready.length})`], ["needs", `Needs you (${S.blocked.length})`], ["sent", `Sent (${S.submitted.length})`]].map(([k, t]) => el("button", { type: "button", textContent: t, className: tab === k ? "on" : "", onclick: () => { tab = k; at = 0; load(); } })));
   if (!keep) show();

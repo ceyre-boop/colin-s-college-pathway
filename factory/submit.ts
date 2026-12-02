@@ -87,7 +87,7 @@ export async function send(j: Job): Promise<Job> {
     const done = readJson<Record<string, string>>(SUBMITTED(), {});
     done[j.slug] = at;
     writeJson(SUBMITTED(), done);
-    logEvent("submitted", { slug: j.slug, applyUrl: p.applyUrl, confirmation: r.confirmation ?? "", approvedAt: j.approvedAt, packetHash: j.approvedHash }, { applicationId: appId });
+    logEvent("submitted", { slug: j.slug, applyUrl: p.applyUrl, confirmation: r.confirmation ?? "", approvedAt: j.approvedAt, approvedBy: j.approvedBy ?? "colin", packetHash: j.approvedHash }, { applicationId: appId });
     return move(j, "submitted", { submittedAt: at, confirmation: r.confirmation ?? "" });
   }
   if (r.result === "unconfirmed") {

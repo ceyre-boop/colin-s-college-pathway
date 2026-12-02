@@ -15,6 +15,12 @@ export const ANSWERS = () => process.env.FACTORY_ANSWERS || join(ROOT, "identity
 export const LIBRARY = () => process.env.FACTORY_LIBRARY || join(ROOT, "identity", "essay-library.json");
 export const SUBMITTED = () => process.env.FACTORY_SUBMITTED || join(ROOT, "apply", "results", "submitted.json");
 export const PAUSE = join(homedir(), "ai-memory", "PAUSE");
+// Colin's standing instruction (2026-12-02: "I need them sent all the way ... if we do not submit
+// right away it is wasted"). While this file exists, an application that comes out of preparation
+// with nothing open is approved under that instruction and sent without waiting for a click.
+// Anything with a question, a gap in an essay or a doubt still waits on the review page.
+export const AUTO = () => join(DIR, "AUTO_SEND");
+export const autoSend = () => existsSync(AUTO());
 
 export type State =
   | "queued" // waiting for a browser worker to read the application
@@ -77,6 +83,7 @@ export interface Job {
   tries: number;
   updatedAt: string;
   approvedAt?: string;
+  approvedBy?: "colin" | "standing-instruction";
   approvedHash?: string;
   submittedAt?: string;
   confirmation?: string;

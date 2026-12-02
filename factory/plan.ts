@@ -25,15 +25,39 @@ export function deadlineDate(deadline: string | null | undefined, now = new Date
   return d;
 }
 
-export interface Ranked { name: string; org: string; amount: number; amountText: string; deadline: string | null; url: string; source: string; match: number; expectedValue: number; flags?: string[] }
+// What makes a scholarship's pool of applicants small AND includes Colin. A national award anyone
+// can enter has thousands of applicants; one for Eagle Scouts, for Michigan, for his own schools,
+// for wrestlers or for transfer students in biology has far fewer, and he is one of them.
+const NARROW: [RegExp, number][] = [
+  [/\b(mott community|um-?flint|university of michigan.?flint|genesee|flint)\b/i, 4],
+  [/\beagle scout|\bnesa\b|scouting america|boy scouts?\b/i, 3],
+  [/\bmichigan\b/i, 2],
+  [/\bwrestl|martial arts|black belt|taekwondo|karate\b/i, 2],
+  [/\btransfer (student|scholar)|community college (student|transfer)|phi theta kappa\b/i, 1],
+  [/\b(cell(ular)?|molecular) biology|oncolog|cancer research|computational biology|bioinformatics\b/i, 1],
+  [/\bentrepreneur|founder|small business owner\b/i, 1],
+];
+const CROWDED = /\bno[- ]essay\b|\bsweepstakes\b|\bmonthly (scholarship|drawing|giveaway)\b|\beasy scholarship\b|\byou deserve it\b/i;
+
+/** How small the field is where he fits. Higher = fewer rivals. Counting words, no AI. */
+export function odds(r: { name: string; description?: string | null; org?: string | null }): number {
+  const text = `${r.name} ${r.org ?? ""} ${r.description ?? ""}`;
+  let n = 0;
+  for (const [re, w] of NARROW) if (re.test(text)) n += w;
+  if (CROWDED.test(text)) n -= 2;
+  return n;
+}
+
+export interface Ranked { description?: string | null; name: string; org: string; amount: number; amountText: string; deadline: string | null; url: string; source: string; match: number; expectedValue: number; flags?: string[] }
 export interface RawBF { url: string; opens?: string | null; closes?: string | null }
 
 export interface PlanOpts { minMatch?: number; now?: Date; soonDays?: number }
 
 /** Which ranked listings are worth a browser worker right now, in the order to work them.
- *  Strong matches first (70%+, then 50%+, then the rest): the first real run spent its browser
- *  time on three 40% matches that were all ineligible. Inside a tier, anything due soon goes
- *  first (soonest first), then everything else by expected value. */
+ *  Colin's rule (2026-12-02): the ones he is most likely to WIN first, shots in the dark last.
+ *  So: he must plausibly qualify (50%+ match beats under 50%), then the smallest field he fits
+ *  (odds), then how well he matches, then the money. A deadline inside two weeks jumps the line
+ *  within its group so it isn't lost while better odds with months left are worked. */
 export function pick(ranked: Ranked[], bigfuture: RawBF[] = [], opts: PlanOpts = {}): { take: Ranked[]; dropped: Record<string, number> } {
   const now = opts.now ?? new Date(), minMatch = opts.minMatch ?? 40, soon = (opts.soonDays ?? 45) * 864e5;
   const opens = new Map(bigfuture.map((b) => [b.url, b.opens]));
@@ -54,13 +78,15 @@ export function pick(ranked: Ranked[], bigfuture: RawBF[] = [], opts: PlanOpts =
     take.push({ ...r, due });
   }
   const isSoon = (x: { due: Date | null }) => !!x.due && x.due.getTime() - now.getTime() <= soon;
-  const tier = (x: { match: number }) => (x.match >= 70 ? 0 : x.match >= 50 ? 1 : 2);
-  take.sort((a, b) => {
-    if (tier(a) !== tier(b)) return tier(a) - tier(b);
-    if (isSoon(a) !== isSoon(b)) return isSoon(a) ? -1 : 1;
-    if (isSoon(a) && isSoon(b) && a.due!.getTime() !== b.due!.getTime()) return a.due!.getTime() - b.due!.getTime();
-    return b.expectedValue - a.expectedValue;
-  });
+  const urgent = (x: { due: Date | null }) => !!x.due && x.due.getTime() - now.getTime() <= 14 * 864e5;
+  const group = (x: Ranked) => (x.match >= 50 ? 0 : 1);
+  void isSoon;
+  take.sort((a, b) =>
+    group(a) - group(b) ||
+    odds(b) - odds(a) ||
+    Number(urgent(b)) - Number(urgent(a)) ||
+    Math.round(b.match / 10) - Math.round(a.match / 10) ||
+    b.expectedValue - a.expectedValue);
   return { take, dropped };
 }
 
@@ -75,11 +101,11 @@ export function plan(opts: PlanOpts & { found?: string; limit?: number } = {}): 
     order++;
     const have = getJob(slug);
     // A job still waiting keeps its place in line current; anything further along is left alone.
-    if (have?.state === "queued") saveJob(Object.assign(have, { order, match: r.match, deadline: r.deadline }));
+    if (have?.state === "queued") saveJob(Object.assign(have, { order, match: r.match, deadline: r.deadline, odds: odds(r) }));
     if (have || submitted[slug]) { existing++; continue; }
-    const job: Job & { order: number } = {
+    const job: Job & { order: number; odds: number } = {
       slug, name: r.name, org: r.org, amount: r.amount, amountText: r.amountText, deadline: r.deadline, url: r.url,
-      source: r.source, match: r.match, state: "queued", tries: 0, updatedAt: "", order,
+      source: r.source, match: r.match, state: "queued", tries: 0, updatedAt: "", order, odds: odds(r),
     };
     saveJob(job);
     added++;

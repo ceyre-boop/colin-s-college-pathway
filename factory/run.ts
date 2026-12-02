@@ -16,7 +16,7 @@ import { AgentError } from "./agent";
 import { plan } from "./plan";
 import { prepare } from "./prep";
 import { mayNotSend, send } from "./submit";
-import { DIR, PAUSE, allJobs, counts, getJob, move, type Job } from "./store";
+import { DIR, PAUSE, allJobs, autoSend, counts, getJob, move, openItems, packetHash, shelve, type Job } from "./store";
 
 const args = process.argv.slice(2);
 const cmd = args[0] ?? "status";
@@ -41,20 +41,40 @@ export function lock(name: string): (() => void) | null {
 const byOrder = (a: any, b: any) => (a.order ?? 1e9) - (b.order ?? 1e9);
 const say = (s: string) => console.log(`[${new Date().toLocaleTimeString()}] ${s}`);
 
+/** Under Colin's standing instruction: a packet with nothing open goes straight out. */
+export function approveIfClean(j: Job): boolean {
+  if (!autoSend() || j.state !== "ready" || !j.packet || openItems(j.packet).length) return false;
+  // An "unknown" on eligibility is a real doubt about whether he qualifies: that one waits for him.
+  if (j.packet.eligibility.some((e) => e.verdict !== "yes")) return false;
+  for (const e of j.packet.essays) shelve(e.prompt, e.text, j.slug);
+  move(j, "approved", { approvedAt: new Date().toISOString(), approvedBy: "standing-instruction", approvedHash: packetHash(j.packet) });
+  return true;
+}
+
 export async function prepLoop(n: number, parallel: number, only = ""): Promise<void> {
   const release = lock("prep");
   if (!release) return say("Another prepare run is already going.");
   // Jobs left mid-prepare by a run that died go back in the queue.
   for (const j of allJobs()) if (j.state === "prepping") move(j, "queued");
-  const queue = (only ? [getJob(only)].filter((j): j is Job => !!j) : allJobs().filter((j) => j.state === "queued").sort(byOrder)).slice(0, n);
+  // The next job is looked up fresh every time, so a re-plan while this runs (new finds, a new
+  // order) takes effect on the very next application.
+  const claimed = new Set<string>();
+  let left = n;
+  const next = (): Job | undefined => {
+    if (left <= 0) return undefined;
+    const j = only ? (claimed.has(only) ? undefined : getJob(only) ?? undefined) : allJobs().filter((x) => x.state === "queued" && !claimed.has(x.slug)).sort(byOrder)[0];
+    if (j) { claimed.add(j.slug); left--; }
+    return j;
+  };
   let stop = "";
   const work = async () => {
-    for (let j = queue.shift(); j && !stop; j = queue.shift()) {
+    for (let j = next(); j && !stop; j = next()) {
       if (existsSync(PAUSE)) { stop = "paused (~/ai-memory/PAUSE exists)"; break; }
       say(`reading  ${j.name}`);
       try {
         const done = await prepare(j);
         say(`${done.state === "ready" ? "READY   " : "blocked "} ${j.name}${done.reason ? ` (${done.blocker}: ${done.reason})` : ""}`);
+        if (approveIfClean(done)) await sendLoop(1000);
       } catch (e) {
         if (e instanceof AgentError && e.limit) { move(j, "queued"); stop = `Claude usage limit: ${e.message}`; break; }
         // Three failures in a row means something about this one is broken; stop retrying it.

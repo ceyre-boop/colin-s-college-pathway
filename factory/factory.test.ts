@@ -12,7 +12,8 @@ process.env.FACTORY_SUBMITTED = join(tmp, "submitted.json");
 process.env.FACTORY_NO_SEND = "1";
 
 const store = await import("./store");
-const { deadlineDate, pick } = await import("./plan");
+const { deadlineDate, pick, odds } = await import("./plan");
+const { approveIfClean } = await import("./run");
 const { lastJson } = await import("./agent");
 const { blockFor, forbiddenHost, mergeValues, lookPrompt } = await import("./prep");
 const { mayNotSend, sendPrompt, addNewItems } = await import("./submit");
@@ -39,14 +40,20 @@ describe("plan", () => {
     expect(deadlineDate("verify at URL", now)).toBeNull();
     expect(deadlineDate(null, now)).toBeNull();
   });
-  test("drops passed, low match, not open yet and duplicates; due-soon goes first", () => {
+  test("drops passed, low match, not open yet and duplicates; best odds of winning go first", () => {
     const r = (name: string, deadline: string | null, match: number, ev: number, url = name) => ({ name, org: "", amount: 1, amountText: "", deadline, url, source: "t", match, expectedValue: ev });
     const { take, dropped } = pick([
-      r("Big later", "05/01/2027", 80, 9000), r("Small soon", "12/10/2026", 50, 100), r("Passed", "11/15/2026", 90, 5000),
-      r("Low", null, 10, 1), r("Small soon", "12/10/2026", 50, 100), r("Unopened", null, 70, 500, "bf"), r("Sooner", "12/03/2026", 55, 50), r("Weak soon", "12/02/2026", 45, 10),
+      r("Big national award", "05/01/2027", 80, 9000), r("Small soon", "12/10/2026", 50, 100), r("Passed", "11/15/2026", 90, 5000),
+      r("Low", null, 10, 1), r("Small soon", "12/10/2026", 50, 100), r("Unopened", null, 70, 500, "bf"),
+      r("Michigan Eagle Scout Scholarship", "03/01/2027", 60, 500), r("Mott Community College transfer award", null, 45, 900), r("Long shot", null, 45, 99999),
     ], [{ url: "bf", opens: "02/01/2027" }], { now });
-    expect(take.map((t) => t.name)).toEqual(["Big later", "Sooner", "Small soon", "Weak soon"]);
+    expect(take.map((t) => t.name)).toEqual(["Michigan Eagle Scout Scholarship", "Small soon", "Big national award", "Mott Community College transfer award", "Long shot"]);
     expect(dropped).toEqual({ "deadline passed": 1, "match under 40%": 1, duplicate: 1, "not open yet": 1 });
+  });
+  test("odds: a small field he fits beats a crowded one", () => {
+    expect(odds({ name: "NESA Eagle Scout Scholarship" })).toBeGreaterThan(odds({ name: "National STEM Scholarship" }));
+    expect(odds({ name: "$2,000 No Essay Scholarship" })).toBeLessThan(0);
+    expect(odds({ name: "Flint Rotary award", description: "For Genesee County students in Michigan" })).toBeGreaterThanOrEqual(6);
   });
 });
 
@@ -123,6 +130,22 @@ describe("the send gate", () => {
     addNewItems(p, [{ label: "Phone", type: "text" }, { label: "", type: "attestation", text: "I am over 18." }, { label: "Describe a challenge", type: "essay" }]);
     expect(store.openItems(p)).toEqual(["Answer: Phone", "Essay 2: empty"]);
     expect(p.attestations).toContain("I am over 18.");
+  });
+});
+
+describe("sending right away", () => {
+  test("off: nothing is approved without him. on: only a packet with nothing open and no doubt", () => {
+    const clean = job("a1");
+    expect(approveIfClean(clean)).toBe(false);
+    store.writeJson(store.AUTO(), "on");
+    const unsure = job("a2"); unsure.packet!.eligibility[0].verdict = "unknown";
+    const gap = job("a3"); gap.packet!.fields.push({ label: "Phone", type: "text", required: true, value: null, from: "none" });
+    expect(approveIfClean(unsure)).toBe(false);
+    expect(approveIfClean(gap)).toBe(false);
+    expect(approveIfClean(clean)).toBe(true);
+    expect(store.getJob("a1")!.approvedBy).toBe("standing-instruction");
+    expect(store.getJob("a2")!.state).toBe("ready");
+    require("fs").unlinkSync(store.AUTO());
   });
 });
 
