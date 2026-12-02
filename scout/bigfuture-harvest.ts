@@ -55,7 +55,13 @@ const kwIdx = args.indexOf("--keywords");
 const KEYWORDS =
   kwIdx >= 0 && args[kwIdx + 1]
     ? args[kwIdx + 1].split(",").map((s) => s.trim()).filter(Boolean)
-    : ["biology", "computer science", "biomedical", "first generation", "community college"];
+    : [
+        "biology", "computer science", "biomedical", "first generation", "community college",
+        // 2026-12-02: BigFuture is the biggest source and was only being asked five things. These are
+        // the rest of what Colin can honestly claim (Eagle Scout was his own reminder).
+        "eagle scout", "scouting", "transfer", "michigan", "leadership", "community service",
+        "entrepreneurship", "wrestling", "martial arts", "cancer", "pre-med", "STEM", "financial need",
+      ];
 
 export interface BigFutureRaw {
   name: string;
