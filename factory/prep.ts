@@ -9,7 +9,7 @@ import { join } from "path";
 import { mapField } from "../apply/field-map";
 import { TOS_FORBIDS_AUTOMATION } from "../apply/types";
 import { loadVault, resolveApplicant } from "../identity/vault";
-import { browse, lastJson, think } from "./agent";
+import { NoBrowser, browse, lastJson, think } from "./agent";
 import { ROOT, essayProblems, fromLibrary, loadAnswers, move, normLabel, readJson, words, type Essay, type Field, type Job, type Packet } from "./store";
 
 const VOICE = join(homedir(), "voice", "skill", "sample.py");
@@ -168,6 +168,8 @@ export async function prepare(j: Job): Promise<Job> {
   move(j, "prepping", { tries: j.tries + 1 });
   const profile = publicProfile();
   const seen = lastJson<Seen>(await browse(lookPrompt(j, profile)));
+  // A worker with no browser learned nothing about this scholarship. Never record that as a block.
+  if ((seen.status as string) === "no-browser" || /chrome browsers? (are|is) connected|browser tools? (are|is) (not |un)available|no browser/i.test(`${seen.reason ?? ""}`)) throw new NoBrowser();
   const block = blockFor(seen);
   if (block) return move(j, "blocked", block);
 

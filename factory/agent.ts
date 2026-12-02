@@ -8,7 +8,7 @@
 //   think()   has no tools at all. It writes essays and matches form fields to the profile.
 
 import { spawn } from "child_process";
-import { existsSync } from "fs";
+import { existsSync, readFileSync } from "fs";
 import { homedir } from "os";
 import { join } from "path";
 
@@ -45,9 +45,23 @@ function run(args: string[], input: string, timeoutMs: number): Promise<string> 
   });
 }
 
+/** Colin often has more than one Chrome connected. The worker may only use the one he chose
+ *  (apply/results/factory/browser.json: {"name","deviceId"}); it never picks for itself. */
+export function browserRule(): string {
+  let b: { name?: string; deviceId?: string } = {};
+  try { b = JSON.parse(readFileSync(join(import.meta.dir, "..", "apply", "results", "factory", "browser.json"), "utf8")); } catch { /* none chosen */ }
+  const chosen = b.deviceId || b.name
+    ? `Colin chose this Chrome for scholarship work: name "${b.name ?? ""}", deviceId "${b.deviceId ?? ""}". If more than one browser is connected, call list_connected_browsers and select_browser on that one (match the deviceId, or failing that the exact name).`
+    : "If more than one browser is connected, Colin has not chosen one.";
+  return `WHICH CHROME: ${chosen} If you cannot use the chosen Chrome (it is not connected, or none was chosen and several are connected, or the browser tools are unavailable), do nothing else and reply with exactly {"status":"no-browser","result":"no-browser"}. Never pick a browser yourself and never use switch_browser.\n\n`;
+}
+
+/** Thrown when no usable Chrome is connected: the loop must stop, the job is not at fault. */
+export class NoBrowser extends AgentError { constructor() { super("No usable Chrome: none chosen, or the chosen one is not connected.", true); } }
+
 export const browse = (prompt: string, timeoutMs = 15 * 60_000) =>
   run(["--chrome", "--model", BROWSE_MODEL, "--allowedTools", "mcp__claude-in-chrome__*", "ToolSearch",
-       "--disallowedTools", "Bash", "Edit", "Write", "Read", "Glob", "Grep", "WebFetch", "WebSearch", "Agent", "Skill"], prompt, timeoutMs);
+       "--disallowedTools", "Bash", "Edit", "Write", "Read", "Glob", "Grep", "WebFetch", "WebSearch", "Agent", "Skill"], browserRule() + prompt, timeoutMs);
 
 export const think = (prompt: string, timeoutMs = 8 * 60_000) =>
   run(["--model", THINK_MODEL, "--tools", ""], prompt, timeoutMs);

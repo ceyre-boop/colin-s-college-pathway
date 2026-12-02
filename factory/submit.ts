@@ -11,7 +11,7 @@
 import { existsSync } from "fs";
 import { append as logEvent } from "../state/log";
 import { scholarshipId } from "../src/lib/ids.js";
-import { browse, lastJson } from "./agent";
+import { NoBrowser, browse, lastJson } from "./agent";
 import { forbiddenHost } from "./prep";
 import { PAUSE, SUBMITTED, move, openItems, packetHash, readJson, writeJson, type Job, type Packet } from "./store";
 
@@ -78,10 +78,12 @@ export async function send(j: Job): Promise<Job> {
   try {
     r = lastJson<Sent>(await browse(sendPrompt(j, p), 20 * 60_000));
   } catch (e) {
+    if (e instanceof NoBrowser) throw e;
     // The worker died mid-form. We cannot know whether submit was pressed, so never retry blindly.
     logEvent("submission_unconfirmed", { slug: j.slug, error: String(e).slice(0, 300) }, { applicationId: appId });
     return move(j, "unconfirmed", { reason: `The browser worker stopped before reporting back (${String(e).slice(0, 160)}). Check your email or the sponsor's site before sending again.` });
   }
+  if (r.result === "no-browser") { move(j, "approved"); throw new NoBrowser(); } // nothing was opened or typed
   if (r.result === "submitted") {
     const at = new Date().toISOString();
     const done = readJson<Record<string, string>>(SUBMITTED(), {});

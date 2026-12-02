@@ -76,7 +76,7 @@ export async function prepLoop(n: number, parallel: number, only = ""): Promise<
         say(`${done.state === "ready" ? "READY   " : "blocked "} ${j.name}${done.reason ? ` (${done.blocker}: ${done.reason})` : ""}`);
         if (approveIfClean(done)) await sendLoop(1000);
       } catch (e) {
-        if (e instanceof AgentError && e.limit) { move(j, "queued"); stop = `Claude usage limit: ${e.message}`; break; }
+        if (e instanceof AgentError && e.limit) { move(j, "queued", { tries: Math.max(0, j.tries - 1) }); stop = e.message; break; }
         // Three failures in a row means something about this one is broken; stop retrying it.
         if (j.tries >= 3) move(j, "blocked", { blocker: "failed", reason: `The worker failed 3 times: ${String(e).slice(0, 200)}` });
         else move(j, "queued");
@@ -99,7 +99,8 @@ export async function sendLoop(max: number): Promise<void> {
     const no = mayNotSend(j);
     if (no) { say(`held     ${j.name}: ${no}`); if (/changed after/.test(no)) move(j, "ready", { approvedAt: undefined, approvedHash: undefined }); continue; }
     say(`sending  ${j.name}`);
-    const done = await send(j);
+    let done: Job;
+    try { done = await send(j); } catch (e) { say(`Stopped: ${String(e).slice(0, 200)}`); break; }
     say(`${done.state.padEnd(8)} ${j.name}${done.confirmation ? ` (${done.confirmation.slice(0, 80)})` : done.reason ? ` (${done.reason})` : ""}`);
     if (done.state === "submitted") sent++;
   }
