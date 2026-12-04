@@ -1,12 +1,12 @@
 # Essay Topic Bank
 
-> Generated 2026-12-03 by `bun scout/topic-bank.ts` from the scout run of 2026-12-03.
+> Generated 2026-12-04 by `bun scout/topic-bank.ts` from the scout run of 2026-12-04.
 > Regenerate after every scout run. Nothing here is written for you — this is the list of what to write.
 
 **How to use it:** write the 500-word version of each archetype below once, then cut it down per
 scholarship. Most prompts want 250–500 words, so the long draft is the parent of all the short ones.
 
-**Not in here:** 1592 no-essay awards at 50%+ match from the same run — those need no words,
+**Not in here:** 1847 no-essay awards at 50%+ match from the same run — those need no words,
 so they stay in `APPLICATION_QUEUE.md` as straight applications.
 
 ---
@@ -70,7 +70,7 @@ _No open scholarship is waiting on this one right now._
 
 ### Unsorted — open the URL to see the real prompt
 
-84 listings whose blurb doesn't say what the essay asks for.
+59 listings whose blurb doesn't say what the essay asks for.
 Each one asks for an essay; the listing just doesn't say which kind.
 Sorted by expected value, so work down from the top.
 
@@ -78,60 +78,6 @@ Sorted by expected value, so work down from the top.
 - [ ] **Northrop Grumman Foundation Scholarship for Sophomores & Juniors** — $25,000 · due May 1 · 50% match · https://www.unigo.com/scholarships/by-major/computer-science-scholarships/northrop-grumman-foundation-scholarship-for-sophomores-juniors
 - [ ] **Joe Pugliese Educational Award Scholarship** — $12,500 · due verify at URL · 50% match · https://bigfuture.collegeboard.org/scholarships/joe-pugliese-educational-award-scholarship
 - [ ] **Michigan First Scholarship Competition - College Division** — $6,000 · due Feb 1 · 70% match · https://www.unigo.com/scholarships/by-state/michigan-scholarships/michigan-first-scholarship-competition-college-division
-- [ ] **Scholarship Plus Award** — $8,000 · due 01/19/2027 · 50% match · https://bigfuture.collegeboard.org/scholarships/scholarship-plus-award
-- [ ] **Roslyn Praise Margolin Scholarship** — $8,000 · due 03/01/2027 · 50% match · https://bigfuture.collegeboard.org/scholarships/roslyn-praise-margolin-scholarship
-- [ ] **The Hilliard Scholarship** — $6,000 · due verify at URL · 65% match · https://bigfuture.collegeboard.org/scholarships/the-hilliard-scholarship
-- [ ] **Henry J. and Lucille J. Straus Scholarship** — $7,000 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/henry-j-and-lucille-j-straus-scholarship
-- [ ] **Ortega Foundation Scholarship** — $7,000 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/ortega-foundation-scholarship
-- [ ] **DAP STEM Scholarship** — $5,000 · due 03/01/2027 · 75% match · https://bigfuture.collegeboard.org/scholarships/dap-stem-scholarship
-- [ ] **Eugene and Thora Chin Scholarship** — $6,000 · due 03/12/2027 · 60% match · https://bigfuture.collegeboard.org/scholarships/eugene-and-thora-chin-scholarship
-- [ ] **James Rust Scholarship** — $6,500 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/james-rust-scholarship
-- [ ] **Selby Scholarship** — $7,000 · due verify at URL · 50% match · https://bigfuture.collegeboard.org/scholarships/selby-scholarship
-- [ ] **John and Agnes McFarlane Scholarship** — $5,000 · due 01/29/2027 · 70% match · https://bigfuture.collegeboard.org/scholarships/john-and-agnes-mcfarlane-scholarship
-- [ ] **Gilman-McCain Scholarship - Fall** — $5,000 · due verify at URL · 70% match · https://bigfuture.collegeboard.org/scholarships/gilman-mccain-scholarship---fall
-- [ ] **Esther Barnhart Cook Scholarship** — $6,010 · due 02/05/2027 · 55% match · https://bigfuture.collegeboard.org/scholarships/esther-barnhart-cook-scholarship
-- [ ] **Thelma M. Shafran Endowed Scholarship** — $6,000 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/thelma-m-shafran-endowed-scholarship
-- [ ] **Coach Billy Turner Scholarship** — $6,000 · due 01/31/2027 · 55% match · https://bigfuture.collegeboard.org/scholarships/coach-billy-turner-scholarship
-- [ ] **Linda and Pete Werner Scholarship** — $6,000 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/linda-and-pete-werner-scholarship
-- [ ] **The William A. Turner,  Jr. Endowed Scholarship** — $6,000 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/the-william-a-turner--jr-endowed-scholarship
-- [ ] **L. Douglas Nolan Foundation Scholarship** — $6,000 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/l-douglas-nolan-foundation-scholarship
-- [ ] **Rehenia A. Gabriel Scholarship** — $5,000 · due verify at URL · 65% match · https://bigfuture.collegeboard.org/scholarships/rehenia-a-gabriel-scholarship
-- [ ] **Undergraduate Scholarships** — $5,000 · due verify at URL · 65% match · https://bigfuture.collegeboard.org/scholarships/undergraduate-scholarships
-- [ ] **Dale R. Michels Endowed Scholarship** — $5,000 · due 01/06/2027 · 65% match · https://bigfuture.collegeboard.org/scholarships/dale-r-michels-endowed-scholarship
-- [ ] **Samantha Jennings-Jones Memorial Scholarship** — $5,000 · due verify at URL · 65% match · https://bigfuture.collegeboard.org/scholarships/samantha-jennings-jones-memorial-scholarship
-- [ ] **Thaddeus Colson and Isabelle Saalwaechter Fitzpatrick Memorial Scholarship** — $5,000 · due 03/03/2027 · 65% match · https://bigfuture.collegeboard.org/scholarships/thaddeus-colson-and-isabelle-saalwaechter-fitzpatrick-memorial-scholarship
-- [ ] **Chris Larsen Scholarship** — $5,000 · due verify at URL · 65% match · https://bigfuture.collegeboard.org/scholarships/chris-larsen-scholarship
-- [ ] **Virginia Randolph Scholarship** — $6,000 · due verify at URL · 50% match · https://bigfuture.collegeboard.org/scholarships/virginia-randolph-scholarship
-- [ ] **Shadow Wood Charitable Foundation Scholarship** — $6,000 · due 02/02/2027 · 50% match · https://bigfuture.collegeboard.org/scholarships/shadow-wood-charitable-foundation-scholarship
-- [ ] **Greystar Scholarship** — $5,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/greystar-scholarship
-- [ ] **John and Muriel Landis Scholarship** — $5,000 · due 02/01/2027 · 60% match · https://bigfuture.collegeboard.org/scholarships/john-and-muriel-landis-scholarship
-- [ ] **Integra Foundation, Inc. Scholarship** — $5,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/integra-foundation-inc-scholarship
-- [ ] **J.D. Williams Scholarship** — $5,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/jd-williams-scholarship
-- [ ] **Richard H. Pierce Memorial Scholarship** — $5,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/richard-h-pierce-memorial-scholarship
-- [ ] **Patricia Kostol (Smith) Scholarship** — $5,000 · due 02/26/2027 · 60% match · https://bigfuture.collegeboard.org/scholarships/patricia-kostol-smith-scholarship
-- [ ] **James J. and Margaret M. Kerrigan Endowed Scholarship** — $5,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/james-j-and-margaret-m-kerrigan-endowed-scholarship
-- [ ] **Roy and Cynthia Kroener Scholarship** — $5,000 · due 03/12/2027 · 60% match · https://bigfuture.collegeboard.org/scholarships/roy-and-cynthia-kroener-scholarship
-- [ ] **O'Brate Foundation Scholarship** — $5,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/obrate-foundation-scholarship
-- [ ] **Randy Lavorn Partee, Sr. Scholarship** — $5,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/randy-lavorn-partee-sr-scholarship
-- [ ] **The Graydon and Myrth Fox Scholarship** — $5,000 · due 04/30/2027 · 60% match · https://bigfuture.collegeboard.org/scholarships/the-graydon-and-myrth-fox-scholarship
-- [ ] **Hilda Bastian England Scholarship** — $5,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/hilda-bastian-england-scholarship
-- [ ] **The DGV Scholarship Program** — $5,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/the-dgv-scholarship-program
-- [ ] **William Male Foundation Scholarship** — $5,000 · due 12/31/2026 · 60% match · https://bigfuture.collegeboard.org/scholarships/william-male-foundation-scholarship
-- [ ] **The Stephanie G. Hoffman Scholarship** — $5,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/the-stephanie-g-hoffman-scholarship
-- [ ] **Gilman-McCain Scholarship - Spring** — $5,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/gilman-mccain-scholarship---spring
-- [ ] **M.R. Hellie Memorial Scholarship** — $5,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/mr-hellie-memorial-scholarship
-- [ ] **Fred & Jean Allegretti Foundation Special Recognition Scholarship** — $5,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/fred--jean-allegretti-foundation-special-recognition-scholarship
-- [ ] **Adrian and Elva LeBlanc Scholarship** — $5,140 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/adrian-and-elva-leblanc-scholarship
-- [ ] **John and Peggy Ann Walsh Memorial Scholarship** — $5,000 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/john-and-peggy-ann-walsh-memorial-scholarship
-- [ ] **Sol & Reba Serewitch Scholarship** — $5,000 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/sol--reba-serewitch-scholarship
-- [ ] **Wm. C. “Bill” Sterner Memorial Scholarship** — $5,000 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/wm-c-bill-sterner-memorial-scholarship
-- [ ] **Hazel Reed Baumeister Scholarship** — $5,000 · due 02/28/2027 · 55% match · https://bigfuture.collegeboard.org/scholarships/hazel-reed-baumeister-scholarship
-- [ ] **K.C. Kinch Scholarship** — $5,000 · due 02/28/2027 · 55% match · https://bigfuture.collegeboard.org/scholarships/kc-kinch-scholarship
-- [ ] **Louis C. and Ursula Sue Gibbs Memorial Scholarship** — $5,000 · due 02/15/2027 · 55% match · https://bigfuture.collegeboard.org/scholarships/louis-c-and-ursula-sue-gibbs-memorial-scholarship
-- [ ] **Bill and Carolyn Moon Scholarship** — $5,000 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/bill-and-carolyn-moon-scholarship
-- [ ] **Rebecca Reid Smiley Scholarship** — $5,000 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/rebecca-reid-smiley-scholarship
-- [ ] **John Shoemaker Memorial Scholarship** — $5,000 · due 03/31/2027 · 55% match · https://bigfuture.collegeboard.org/scholarships/john-shoemaker-memorial-scholarship
-- [ ] **Jack Ford Shelby Scholarship** — $5,000 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/jack-ford-shelby-scholarship
 - [ ] **UNCF/Teradyne STEM Scholarship Program** — $5,000 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/uncfteradyne-stem-scholarship-program
 - [ ] **UNCF Honda USA STEM Scholarship** — $5,000 · due 01/12/2027 · 55% match · https://bigfuture.collegeboard.org/scholarships/uncf-honda-usa-stem-scholarship
 - [ ] **Fast Forward Scholarship** — $5,000 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/fast-forward-scholarship
@@ -140,6 +86,8 @@ Sorted by expected value, so work down from the top.
 - [ ] **Evadney Petersen Scholarship** — $5,000 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/evadney-petersen-scholarship
 - [ ] **Charles J. and Mary E. Field Endowment Scholarship** — $5,000 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/charles-j-and-mary-e-field-endowment-scholarship
 - [ ] **Ahmanson Foundation Scholarship** — $5,000 · due 01/29/2027 · 55% match · https://bigfuture.collegeboard.org/scholarships/ahmanson-foundation-scholarship
+- [ ] **James and Margaret Richardson Scholarship** — $3,500 · due 02/05/2027 · 75% match · https://bigfuture.collegeboard.org/scholarships/james-and-margaret-richardson-scholarship
+- [ ] **John J. Csizmar Memorial Scholarship** — $3,500 · due verify at URL · 75% match · https://bigfuture.collegeboard.org/scholarships/john-j-csizmar-memorial-scholarship
 - [ ] **Excellence In Action Scholarship** — $5,000 · due verify at URL · 50% match · https://bigfuture.collegeboard.org/scholarships/excellence-in-action-scholarship
 - [ ] **Kafi Foundry Foundation Scholarship** — $5,000 · due verify at URL · 50% match · https://bigfuture.collegeboard.org/scholarships/kafi-foundry-foundation-scholarship
 - [ ] **Cox Enterprises Scholarship** — $5,000 · due verify at URL · 50% match · https://bigfuture.collegeboard.org/scholarships/cox-enterprises-scholarship
@@ -148,6 +96,7 @@ Sorted by expected value, so work down from the top.
 - [ ] **Shirley Bradway Serafin Scholarship** — $5,000 · due verify at URL · 50% match · https://bigfuture.collegeboard.org/scholarships/shirley-bradway-serafin-scholarship
 - [ ] **Peacock Foundation Scholarship** — $5,000 · due verify at URL · 50% match · https://bigfuture.collegeboard.org/scholarships/peacock-foundation-scholarship
 - [ ] **Courtland Paul Scholarship** — $5,000 · due 02/01/2027 · 50% match · https://bigfuture.collegeboard.org/scholarships/courtland-paul-scholarship
+- [ ] **Thurgood Marshall Scholarship** — $3,500 · due verify at URL · 70% match · https://bigfuture.collegeboard.org/scholarships/thurgood-marshall-scholarship
 - [ ] **Diane Ballina Memorial Scholarship** — $4,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/diane-ballina-memorial-scholarship
 - [ ] **Luke Scholarship** — $4,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/luke-scholarship
 - [ ] **Michael Jackson Scholarship** — $4,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/michael-jackson-scholarship
@@ -155,9 +104,35 @@ Sorted by expected value, so work down from the top.
 - [ ] **Zack and Rachel Clarkson Scholarship** — $4,500 · due verify at URL · 50% match · https://bigfuture.collegeboard.org/scholarships/zack-and-rachel-clarkson-scholarship
 - [ ] **Mary Burke Scholarship** — $4,000 · due 01/31/2027 · 55% match · https://bigfuture.collegeboard.org/scholarships/mary-burke-scholarship
 - [ ] **The Dr. Leonard F. '54 and Margaret C. (McMaster) '54 Farrey Endowed Scholarship** — $4,000 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/the-dr-leonard-f-54-and-margaret-c-mcmaster-54-farrey-endowed-scholarship
+- [ ] **Nancy B. Reardan Scholarship** — $4,000 · due 03/12/2027 · 55% match · https://bigfuture.collegeboard.org/scholarships/nancy-b-reardan-scholarship
+- [ ] **Stephen K. Keiser STEM Scholarship** — $2,656 · due verify at URL · 80% match · https://bigfuture.collegeboard.org/scholarships/stephen-k-keiser-stem-scholarship
+- [ ] **Benny Goodman Foundation Scholarship** — $3,500 · due 03/12/2027 · 60% match · https://bigfuture.collegeboard.org/scholarships/benny-goodman-foundation-scholarship
+- [ ] **Fostering Success Scholarship** — $3,500 · due 02/02/2027 · 60% match · https://bigfuture.collegeboard.org/scholarships/fostering-success-scholarship
+- [ ] **Yates L. and Louise D. Holland Scholarship** — $3,000 · due 01/15/2027 · 70% match · https://bigfuture.collegeboard.org/scholarships/yates-l-and-louise-d-holland-scholarship
 - [ ] **Think Big Expect More Scholarship** — $4,166 · due 01/31/2027 · 50% match · https://bigfuture.collegeboard.org/scholarships/think-big-expect-more-scholarship
 - [ ] **Frederick W. Schaerf, M.D., Ph.D. Neuroscience Scholarship** — $4,000 · due verify at URL · 50% match · https://bigfuture.collegeboard.org/scholarships/frederick-w-schaerf-md-phd-neuroscience-scholarship
 - [ ] **Jacquelyn R. Smith/Sharon D. Banks Memorial Undergraduate Scholarship** — $4,000 · due verify at URL · 50% match · https://bigfuture.collegeboard.org/scholarships/jacquelyn-r-smithsharon-d-banks-memorial-undergraduate-scholarship
+- [ ] **Korty and Morton Scholarship** — $4,000 · due verify at URL · 50% match · https://bigfuture.collegeboard.org/scholarships/korty-and-morton-scholarship
+- [ ] **Alan and Rita Shugart Scholarship** — $4,000 · due verify at URL · 50% match · https://bigfuture.collegeboard.org/scholarships/alan-and-rita-shugart-scholarship
+- [ ] **Carol A. Brown Memorial Scholarship** — $4,000 · due verify at URL · 50% match · https://bigfuture.collegeboard.org/scholarships/carol-a-brown-memorial-scholarship
+- [ ] **Arthur D. Vandroff Scholarship** — $4,000 · due verify at URL · 50% match · https://bigfuture.collegeboard.org/scholarships/arthur-d-vandroff-scholarship
+- [ ] **Vivetta G. Petronio Scholarship** — $4,000 · due verify at URL · 50% match · https://bigfuture.collegeboard.org/scholarships/vivetta-g-petronio-scholarship
+- [ ] **Robert Gensburg Scholarship** — $3,300 · due 02/11/2027 · 60% match · https://bigfuture.collegeboard.org/scholarships/robert-gensburg-scholarship
+- [ ] **Larry Marquardt Memorial Scholarship** — $3,000 · due verify at URL · 65% match · https://bigfuture.collegeboard.org/scholarships/larry-marquardt-memorial-scholarship
+- [ ] **Lew Muckle Scholarship** — $3,000 · due verify at URL · 65% match · https://bigfuture.collegeboard.org/scholarships/lew-muckle-scholarship
+- [ ] **Ficklin Robertson Memorial Scholarship** — $3,000 · due verify at URL · 65% match · https://bigfuture.collegeboard.org/scholarships/ficklin-robertson-memorial-scholarship
+- [ ] **Neil Molloy Memorial Scholarship** — $3,000 · due verify at URL · 65% match · https://bigfuture.collegeboard.org/scholarships/neil-molloy-memorial-scholarship
+- [ ] **Captain Earle Worley Scholarship** — $3,500 · due verify at URL · 55% match · https://bigfuture.collegeboard.org/scholarships/captain-earle-worley-scholarship
+- [ ] **Tom Masterson Memorial Scholarship for Kindness** — $2,500 · due 01/31/2027 · 75% match · https://bigfuture.collegeboard.org/scholarships/tom-masterson-memorial-scholarship-for-kindness
+- [ ] **Ron Cornell Scholarship** — $2,500 · due 04/30/2027 · 75% match · https://bigfuture.collegeboard.org/scholarships/ron-cornell-scholarship
+- [ ] **Al and Joan Monico Scholarship** — $2,670 · due verify at URL · 70% match · https://bigfuture.collegeboard.org/scholarships/al-and-joan-monico-scholarship
+- [ ] **Dr. Robert Howard/WHS Scholarship** — $2,600 · due verify at URL · 70% match · https://bigfuture.collegeboard.org/scholarships/dr-robert-howardwhs-scholarship
+- [ ] **Viva Pressler Scholarship** — $2,600 · due 02/05/2027 · 70% match · https://bigfuture.collegeboard.org/scholarships/viva-pressler-scholarship
+- [ ] **Nello Giammarco Memorial Scholarship** — $3,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/nello-giammarco-memorial-scholarship
+- [ ] **Bement/Waterfield Educational  Scholarship** — $3,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/bementwaterfield-educational--scholarship
+- [ ] **PINC (Poverty Is Not a Choice) Scholarship** — $3,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/pinc-poverty-is-not-a-choice-scholarship
+- [ ] **Silver Jubilee Scholarship** — $3,000 · due verify at URL · 60% match · https://bigfuture.collegeboard.org/scholarships/silver-jubilee-scholarship
+- [ ] **Wilbur Hilgert Memorial Scholarship** — $3,000 · due 02/26/2027 · 60% match · https://bigfuture.collegeboard.org/scholarships/wilbur-hilgert-memorial-scholarship
 
 ---
 
@@ -202,25 +177,43 @@ Sorted by expected value, so work down from the top.
 | Community College Transfer Students Scholarship | $6,000 | 01/31/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | LaFrancine Stallings Math & Science College Scholarship | $6,375 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | Charles Reid Schouboe Memorial Scholarship | $8,000 | 01/15/2027 | `scholarship_essays/james-e-foy-john-w-sagabiel-undergraduate-leader/essay.md` (420w) | send as-is |
-| Jurich Family Memorial Scholarship | $8,000 | 01/15/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | Al Taylor Memorial Scholarship | $7,500 | verify | `scholarship_essays/james-e-foy-john-w-sagabiel-undergraduate-leader/essay.md` (420w) | send as-is |
-| SKECHERS Financial Hardship Scholarship | $5,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Eugene and Thora Chin Scholarship | $6,000 | 03/12/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | National Eagle Scout Association Scholarship | $6,000 | verify | `scholarship_essays/foot-locker-scholar-athletes/essay.md` (418w) | send as-is |
+| James Rust Scholarship | $6,500 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | Nichols Family Scholarship | $6,250 | 02/11/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | Thrive Multi-Year Scholarship | $5,500 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | Lily Pabilona Emerging Entrepreneur Scholarship | $5,000 | verify | `scholarship_essays/james-e-foy-john-w-sagabiel-undergraduate-leader/essay.md` (420w) | send as-is |
-| The Tatarczuch Family Scholarship | $5,000 | 02/11/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Undergraduate Scholarships | $5,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Dale R. Michels Endowed Scholarship | $5,000 | 01/06/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Samantha Jennings-Jones Memorial Scholarship | $5,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | The Village Scholarship | $5,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | Peierls Foundation Transfer Scholarship | $4,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | EANY Scholarship | $6,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | The Robert H. Carter Community Leader Scholarship | $5,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | Hope for Tomorrow Medical Scholarship | $5,000 | 12/31/2026 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | The Edward M. Nagel Endowed Scholarship | $5,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Virginia Randolph Scholarship | $6,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| John and Muriel Landis Scholarship | $5,000 | 02/01/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Integra Foundation, Inc. Scholarship | $5,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Shadow Wood Charitable Foundation Scholarship | $6,000 | 02/02/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Roy and Cynthia Kroener Scholarship | $5,000 | 03/12/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Randy Lavorn Partee, Sr. Scholarship | $5,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | The Nathan J. and Virginia H. Friedman College Scholarship | $5,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | JILK Family Scholarship | $5,000 | 02/02/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Hilda Bastian England Scholarship | $5,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| The DGV Scholarship Program | $5,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| William Male Foundation Scholarship | $5,000 | 12/31/2026 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | Amin Family Scholarship | $5,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| The Stephanie G. Hoffman Scholarship | $5,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Donald W. Colbert Scholarship | $3,500 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | Foundation Gala Scholarship for New Students | $5,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | Ronald E. McNair Scientific Achievement Scholarship | $5,000 | verify | `scholarship_essays/james-e-foy-john-w-sagabiel-undergraduate-leader/essay.md` (420w) | send as-is |
+| John and Peggy Ann Walsh Memorial Scholarship | $5,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Hazel Reed Baumeister Scholarship | $5,000 | 02/28/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Louis C. and Ursula Sue Gibbs Memorial Scholarship | $5,000 | 02/15/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Bill and Carolyn Moon Scholarship | $5,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| John Shoemaker Memorial Scholarship | $5,000 | 03/31/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | Dragon Hearts College Scholarship | $5,000 | 04/20/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | Piston Fund Scholarship | $5,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | Mary Clifford Memorial Scholarship | $5,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
@@ -230,8 +223,15 @@ Sorted by expected value, so work down from the top.
 | Mary and Bob Sierra Family Foundation State/Community College Scholarship | $3,500 | 01/31/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | Foundation 649 Scholarship | $4,000 | 03/01/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 | The Mary and Bob Sierra Family Foundation State/Community College Scholarship | $3,500 | 03/31/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Chao Family Foundation Scholarship | $4,000 | 04/19/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Wyman Family Memorial Scholarship | $4,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Mary and Bob Sierra Family Foundation Community College/Vocational Scholarship | $3,500 | 03/31/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Kaplan Leadership Program | $3,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Koerner Family Scholarship | $3,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| LGR Foundation Scholarship | $3,000 | verify | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
+| Dreier Family Scholarship | $3,000 | 03/12/2027 | `scholarship_essays/the-bailey-family-foundation-college-scholarship/essay.md` (441w) | send as-is |
 
-**Totals:** 150 scholarships at 50%+ match · 85 need new words · 65 reusable · 84 unsorted.
+**Totals:** 150 scholarships at 50%+ match · 60 need new words · 90 reusable · 59 unsorted.
 
 ---
 
